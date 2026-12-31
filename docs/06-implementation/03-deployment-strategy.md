@@ -1,0 +1,2 @@
+# Deployment Strategy
+Immutable signed images promoted Development → QA → Production. Migrations run as a separate approved job before rollout (expand–migrate–contract). Progressive rollout with health checks and automatic rollback of application images; database changes roll forward. Workers drain before replacement. Secrets come from the secrets manager at run time. Infrastructure is defined as code. See [cloud deployment](../02-architecture/07-cloud-deployment.md).

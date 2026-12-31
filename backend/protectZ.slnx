@@ -1,0 +1,23 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/protectZ.api/protectZ.api.csproj" />
+    <Project Path="src/protectZ.application/protectZ.application.csproj" />
+    <Project Path="src/protectZ.domain/protectZ.domain.csproj" />
+  </Folder>
+  <Folder Name="/agent/">
+    <Project Path="../agent/protectZ.agent/protectZ.agent.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="../tests/IntegrationTests/Access.Tests/Access.Tests.csproj" />
+    <Project Path="../tests/ArchitectureTests/Architecture.Tests/Architecture.Tests.csproj" />
+    <Project Path="../tests/IntegrationTests/Assets.Tests/Assets.Tests.csproj" />
+    <Project Path="../tests/IntegrationTests/Browser.Tests/Browser.Tests.csproj" />
+    <Project Path="../tests/IntegrationTests/Database.Tests/Database.Tests.csproj" />
+    <Project Path="../tests/IntegrationTests/FileIntegrity.Tests/FileIntegrity.Tests.csproj" />
+    <Project Path="../tests/IntegrationTests/Identity.Tests/Identity.Tests.csproj" />
+    <Project Path="../tests/IntegrationTests/Messaging.Tests/Messaging.Tests.csproj" />
+    <Project Path="../tests/IntegrationTests/Web.Tests/Web.Tests.csproj" />
+    <Project Path="../tests/UnitTests/AssetIdentifier.Tests/AssetIdentifier.Tests.csproj" />
+    <Project Path="../tests/UnitTests/Organizations.Tests/Organizations.Tests.csproj" />
+  </Folder>
+</Solution>

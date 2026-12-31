@@ -1,0 +1,326 @@
+/* ng-zorro sits in its own layer below Tailwind's utilities, so classes such as lg:hidden win over its defaults.
+   Styles outside any layer, below, still override both. */
+@layer theme, base, zorro, components, utilities;
+@import "ng-zorro-antd/ng-zorro-antd.variable.min.css" layer(zorro);
+@import "tailwindcss";
+@import "@fontsource-variable/ibm-plex-sans/wght.css";
+
+/* Design tokens: docs/02-architecture/03-frontend-architecture.md. */
+:root {
+  --pz-surface: #ffffff;
+  --pz-surface-muted: #f3f5f9;
+  --pz-page: #f3f5f9;
+  --pz-text: #0c1629;
+  --pz-text-muted: #4a566b;
+  --pz-border: #dce2eb;
+  --pz-control: #b9c3d2;
+  --pz-primary: #1b4fc4;
+  --pz-primary-soft: #e9effc;
+  /* The navigation and the brand panel. */
+  --pz-rail: #0b1730;
+  --pz-rail-raised: #1a2a4b;
+  --pz-rail-line: #22335a;
+  --pz-rail-text: #c5d0e4;
+  --pz-rail-muted: #93a3c0;
+  --pz-rail-accent: #7fb0ff;
+  /* Results of a comparison, for charts. Checked for colour blindness; every use has a text beside it. */
+  --pz-approved: #5b84e0;
+  --pz-unexpected: #d48806;
+  --pz-suspicious: #c4281c;
+  --pz-shadow: 0 1px 2px rgb(12 22 41 / 5%), 0 4px 14px -6px rgb(12 22 41 / 10%);
+  --pz-critical: #b42318;
+  --pz-high: #c4320a;
+  --pz-medium: #93690a;
+  --pz-low: #1b4fc4;
+  --pz-radius: 8px;
+  /* ng-zorro's variable theme */
+  --ant-primary-color: var(--pz-primary);
+  /* ng-zorro lightens on hover, which drops links below 4.5:1; darken instead. */
+  --ant-primary-color-hover: #163f9c;
+  --ant-primary-color-active: #12327b;
+  --ant-error-color: var(--pz-critical);
+  --ant-error-color-hover: #912018;
+  --ant-error-color-active: #7a271a;
+  /* One theme: ng-zorro's styles are light only, so following a dark system made text unreadable. */
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-surface: var(--pz-surface);
+  --color-surface-muted: var(--pz-surface-muted);
+  --color-ink: var(--pz-text);
+  --color-ink-muted: var(--pz-text-muted);
+  --color-line: var(--pz-border);
+  --color-primary: var(--pz-primary);
+  --color-primary-soft: var(--pz-primary-soft);
+  --color-critical: var(--pz-critical);
+  --radius-pz: var(--pz-radius);
+  --shadow-pz: var(--pz-shadow);
+  --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: var(--pz-page);
+  color: var(--pz-text);
+  -webkit-font-smoothing: antialiased;
+  font-family: "IBM Plex Sans Variable", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Visible focus for keyboard users (WCAG 2.2 AA, 2.4.7 and 2.4.11). */
+:focus-visible {
+  outline: 2px solid var(--pz-primary);
+  outline-offset: 2px;
+}
+
+.pz-skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -3rem;
+  z-index: 100;
+  padding: 0.5rem 0.75rem;
+  background: var(--pz-surface);
+  color: var(--pz-text);
+  border: 1px solid var(--pz-border);
+  border-radius: var(--pz-radius);
+}
+.pz-skip-link:focus {
+  top: 0.5rem;
+}
+
+/* Links that stand alone get a 24 px target (WCAG 2.2, 2.5.8). Links inside sentences are exempt. */
+.pz-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+
+/* ng-zorro's default greys and tag colours are below 4.5:1 on white; use the design tokens instead. */
+.ant-form-item-extra,
+.ant-form-item-explain:not(.ant-form-item-explain-error),
+.ant-empty-description,
+.ant-result-subtitle,
+.ant-select-selection-placeholder,
+.ant-select-arrow,
+.ant-select-clear,
+.ant-input::placeholder {
+  color: var(--pz-text-muted);
+}
+/* A fieldset's legend labels its group like a field label does. */
+legend {
+  color: var(--pz-text);
+}
+.ant-tag-success { color: #05603a; }
+.ant-tag-warning { color: #7a4100; }
+.ant-tag-blue, .ant-tag-processing { color: #1849a9; }
+.ant-tag-error { color: #8a1c12; }
+
+/* --- Look of the application. Pages use plain cards, headings and tables; what makes them one product is here. --- */
+
+/* Every heading of a page. */
+main h1 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+main h2 {
+  letter-spacing: -0.005em;
+}
+
+/* Cards: a hairline and a soft shadow lift them off the page. */
+.rounded-pz.border.border-line.bg-surface {
+  box-shadow: var(--pz-shadow);
+}
+
+/* Controls share one height, radius and font. */
+.ant-btn, .ant-input, .ant-select, .ant-table, .ant-tag, .ant-alert, .ant-form, .ant-popover, .ant-menu, .ant-dropdown, .ant-select-dropdown {
+  font-family: inherit;
+}
+.ant-btn {
+  border-radius: 6px;
+  font-weight: 500;
+  box-shadow: none;
+}
+.ant-btn-default:not([disabled]):not(.ant-btn-dangerous) {
+  border-color: var(--pz-control);
+}
+.ant-input:not(textarea), .ant-select:not(.ant-select-customize-input) .ant-select-selector {
+  border-radius: 6px;
+}
+textarea.ant-input {
+  border-radius: 6px;
+}
+.ant-input, .ant-select:not(.ant-select-disabled):not(.ant-select-focused) .ant-select-selector {
+  border-color: var(--pz-control);
+}
+.ant-tag {
+  border-radius: 999px;
+  padding-inline: 10px;
+  font-weight: 500;
+}
+.ant-alert:not(.ant-alert-banner) {
+  border-radius: var(--pz-radius);
+}
+
+/* Tables are cards with a quiet header row. */
+.ant-table {
+  border: 1px solid var(--pz-border);
+  border-radius: var(--pz-radius);
+  overflow: hidden;
+  box-shadow: var(--pz-shadow);
+}
+section .ant-table {
+  box-shadow: none;
+}
+.ant-table-thead > tr > th {
+  background: var(--pz-surface-muted);
+  color: var(--pz-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.ant-table-thead > tr > th::before {
+  display: none;
+}
+.ant-table-tbody > tr > td {
+  border-bottom-color: var(--pz-border);
+}
+.ant-table-tbody > tr:last-child > td {
+  border-bottom: 0;
+}
+
+/* The rail is dark, so its focus ring is light. */
+.pz-rail {
+  background: var(--pz-rail);
+  color: var(--pz-rail-text);
+}
+.pz-rail :focus-visible {
+  outline-color: var(--pz-rail-accent);
+}
+.pz-rail-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.5rem;
+  padding: 0 0.75rem;
+  border-radius: 6px;
+  color: var(--pz-rail-text);
+  text-decoration: none;
+}
+.pz-rail-link:hover {
+  background: var(--pz-rail-raised);
+  color: #fff;
+}
+.pz-rail-link.pz-current {
+  background: var(--pz-rail-raised);
+  color: #fff;
+  font-weight: 600;
+}
+.pz-rail-link.pz-current svg {
+  color: var(--pz-rail-accent);
+}
+@media (forced-colors: active) {
+  .pz-rail-link.pz-current { outline: 1px solid; }
+}
+
+.ant-table-thead > tr > th, .ant-table-tbody > tr > td, .ant-table.ant-table-middle .ant-table-thead > tr > th, .ant-table.ant-table-middle .ant-table-tbody > tr > td {
+  padding-inline: 16px;
+}
+/* The gap of the row already separates them. */
+.flex > .ant-tag, .flex > nz-tag.ant-tag {
+  margin-inline-end: 0;
+}
+legend {
+  border-bottom: 0;
+}
+
+/* Filters above a list are a panel of their own. */
+main form[role='search'] {
+  padding: 1rem 1.25rem 1.25rem;
+  background: var(--pz-surface);
+  border: 1px solid var(--pz-border);
+  border-radius: var(--pz-radius);
+  box-shadow: var(--pz-shadow);
+}
+main form[role='search'] label {
+  color: var(--pz-text-muted);
+  font-weight: 500;
+}
+.ant-table-tbody > tr:hover:not(.ant-table-placeholder) > td {
+  background: var(--pz-surface-muted);
+}
+.ant-btn-primary {
+  box-shadow: 0 1px 2px rgb(12 22 41 / 18%);
+}
+
+/* The headline of the start page. */
+.pz-posture {
+  background: var(--pz-rail);
+  color: var(--pz-rail-text);
+  border-radius: 12px;
+}
+.pz-posture :focus-visible {
+  outline-color: var(--pz-rail-accent);
+}
+.pz-posture-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0 1.25rem;
+  border-radius: 6px;
+  background: #fff;
+  color: #0b1730;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.pz-posture-action:hover {
+  background: #dfe8fa;
+  color: #0b1730;
+}
+
+/* Columns of the 14 days. The number of each appears on hover and focus; the table below has all of them. */
+.pz-day {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 2px;
+  height: 100%;
+  min-width: 0;
+  align-items: center;
+}
+.pz-day > span:not(.pz-day-tip) {
+  width: 100%;
+  max-width: 24px;
+}
+.pz-day > span:first-of-type {
+  border-radius: 4px 4px 0 0;
+}
+.pz-day:hover {
+  background: var(--pz-surface-muted);
+}
+.pz-day-tip {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 6px);
+  z-index: 5;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  background: var(--pz-rail);
+  color: #fff;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+.pz-day:hover .pz-day-tip {
+  display: block;
+}
+.pz-day:nth-child(-n + 3) .pz-day-tip { left: 0; }
+.pz-day:nth-last-child(-n + 3) .pz-day-tip { right: 0; }
+
+.pz-auth .ant-input:not(textarea), .pz-auth form .ant-btn-primary {
+  height: 2.75rem;
+}

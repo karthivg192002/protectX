@@ -1,0 +1,13 @@
+{
+  "name": "protectz-api-types",
+  "private": true,
+  "description": "Generates src/app/core/api/schema.d.ts from docs/05-api/openapi-v1.json. Separate because openapi-typescript needs TypeScript 5.",
+  "scripts": {
+    "generate": "openapi-typescript ../../../docs/05-api/openapi-v1.json -o ../../src/app/core/api/schema.d.ts",
+    "check": "openapi-typescript ../../../docs/05-api/openapi-v1.json -o ../../.angular/schema.check.d.ts && node -e \"const f=require('fs');if(f.readFileSync('../../.angular/schema.check.d.ts','utf8')!==f.readFileSync('../../src/app/core/api/schema.d.ts','utf8')){console.error('schema.d.ts is out of date: run npm run api:types in frontend');process.exit(1)}\""
+  },
+  "devDependencies": {
+    "openapi-typescript": "7.13.0",
+    "typescript": "5.9.3"
+  }
+}

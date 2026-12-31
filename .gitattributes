@@ -1,0 +1,5 @@
+# Scripts must keep Unix line ends, also when they are checked out on Windows.
+*.sh text eol=lf
+*.service text eol=lf
+*.Dockerfile text eol=lf
+*.template text eol=lf

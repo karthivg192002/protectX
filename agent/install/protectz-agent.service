@@ -1,0 +1,39 @@
+[Unit]
+Description=protectZ agent: reports changes of files
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=notify
+User=protectz-agent
+ExecStart=/opt/protectz/protectZ.agent run
+Restart=on-failure
+RestartSec=30
+# 2: protectZ refuses the agent. Restarting does not help; enrol it again.
+RestartPreventExitStatus=2
+
+# It reads files and talks to protectZ. Everything else is off, so that a flaw in it can do little.
+StateDirectory=protectz
+StateDirectoryMode=0700
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+# To monitor files that this account cannot read, an administrator can allow reading all files. Remove the "#":
+#AmbientCapabilities=CAP_DAC_READ_SEARCH
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH
+MemoryMax=512M
+Nice=10
+
+[Install]
+WantedBy=multi-user.target

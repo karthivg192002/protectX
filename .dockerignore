@@ -1,0 +1,11 @@
+**/bin
+**/obj
+**/node_modules
+**/dist
+**/.angular
+**/.env
+**/mail-pickup
+**/test-results
+.git
+.tools
+docs

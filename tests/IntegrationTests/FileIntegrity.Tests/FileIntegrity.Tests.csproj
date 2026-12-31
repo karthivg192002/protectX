@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <Compile Include="../../Shared/Check.cs" />
+    <Compile Include="../../Shared/TestApi.cs" />
+    <ProjectReference Include="../../../backend/src/protectZ.api/protectZ.api.csproj" />
+    <ProjectReference Include="../../../agent/protectZ.agent/protectZ.agent.csproj" />
+  </ItemGroup>
+</Project>

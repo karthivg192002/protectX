@@ -1,0 +1,19 @@
+<Project>
+  <!-- NFR-MAINT-001: a forbidden reference fails the build. Allowed direction: api -> application -> domain.
+       Boundaries between modules (folders) are checked by tests/ArchitectureTests/Architecture.Tests. -->
+  <Target Name="EnforceProjectNaming" BeforeTargets="BeforeBuild">
+    <Error Code="PZ0001" Condition="'$(MSBuildProjectName)' != 'protectZ.api' And '$(MSBuildProjectName)' != 'protectZ.application' And '$(MSBuildProjectName)' != 'protectZ.domain'"
+           Text="$(MSBuildProjectName) is not one of protectZ.api, protectZ.application, protectZ.domain." />
+    <Error Code="PZ0003" Condition="'$(MSBuildProjectName)' == 'protectZ.domain' And '@(PackageReference)' != ''"
+           Text="protectZ.domain must not reference packages: @(PackageReference)." />
+  </Target>
+
+  <Target Name="EnforceLayers" BeforeTargets="BeforeBuild" Condition="'@(ProjectReference)' != ''" Outputs="%(ProjectReference.Identity)">
+    <PropertyGroup>
+      <_Ref>@(ProjectReference->'%(Filename)')</_Ref>
+    </PropertyGroup>
+    <Error Code="PZ0002" Condition="'$(MSBuildProjectName)' == 'protectZ.domain' Or
+             ('$(MSBuildProjectName)' == 'protectZ.application' And '$(_Ref)' != 'protectZ.domain')"
+           Text="Layer rule: $(MSBuildProjectName) must not reference $(_Ref)." />
+  </Target>
+</Project>
